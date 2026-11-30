@@ -53,14 +53,6 @@ public class ClippingVertexConsumer implements VertexConsumer {
     private int overlayU, overlayV, lightU, lightV;
     private float normalX, normalY, normalZ;
 
-    /**
-     * @param pose Transformation applied to the vertices after clipping.
-     * @param normal Normal matrix applied to normals after clipping.
-     * @param minX Left border of the clip rectangle in local space.
-     * @param minY Top border of the clip rectangle in local space.
-     * @param maxX Right border of the clip rectangle in local space.
-     * @param maxY Bottom border of the clip rectangle in local space.
-     */
     public ClippingVertexConsumer setup(Matrix4f pose, Matrix3f normal, float minX, float minY, float maxX, float maxY) {
         this.pose.set(pose);
         this.normalMatrix.set(normal);

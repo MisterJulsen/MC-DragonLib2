@@ -8,6 +8,7 @@
         "client.ServerboundCustomPayloadPacketAccessor",
         "client.AbstractWidgetAccessor",
         "client.BakedGlyphAccessor",
+        "client.BakedGlyphMixin",
         "client.FontAccessor",
         "client.ItemRendererMixin",
         "client.LevelRendererMixin",
