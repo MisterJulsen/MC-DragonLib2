@@ -2,7 +2,7 @@ plugins {
     id 'dev.architectury.loom' version '1.9-SNAPSHOT' apply false
     id 'architectury-plugin' version '3.4-SNAPSHOT'
     id 'com.gradleup.shadow' version '9.0.0' apply false
-    id "net.mrjulsen.mod-build-tools" version "2.1.3"
+    id "net.mrjulsen.mod-build-tools" version "2.1.5"
 }
 
 
@@ -13,7 +13,6 @@ architectury {
 
 allprojects {
     group = rootProject.maven_group
-    version = rootProject.mod_version
 }
 
 subprojects {
@@ -42,7 +41,6 @@ subprojects {
         maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" } // Forge Config API Port
         maven { url = "https://maven.parchmentmc.org" } // ParchmentMC
         maven { url = "https://maven.terraformersmc.com/" } // ModMenu
-
 
         maven { url = "https://cursemaven.com" // Time Control
             content {
@@ -90,7 +88,7 @@ subprojects {
             "architectury_api_version": rootProject.architectury_api_version,
             "maven_group": rootProject.maven_group,
         ]
-        filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/neoforge.mods.toml', "dragonlib.mixins.json", 'architectury.common.json']) {
+        filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/mods.toml', "dragonlib.mixins.json", 'architectury.common.json']) {
             expand expandProps
         }
         inputs.properties(expandProps)
