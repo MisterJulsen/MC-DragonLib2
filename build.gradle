@@ -88,7 +88,7 @@ subprojects {
             "architectury_api_version": rootProject.architectury_api_version,
             "maven_group": rootProject.maven_group,
         ]
-        filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/mods.toml', "dragonlib.mixins.json", 'architectury.common.json']) {
+        filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/neoforge.mods.toml', "dragonlib.mixins.json", 'architectury.common.json']) {
             expand expandProps
         }
         inputs.properties(expandProps)

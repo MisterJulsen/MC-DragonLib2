@@ -1,5 +1,5 @@
 /*
- * DragonLib 3 - 1.20.1
+ * DragonLib 3 - 1.21.1
  * Copyright (c) 2026 MrJulsen
  *
  * This program is free software: you can redistribute it and/or modify
@@ -51,17 +51,15 @@ public abstract class BakedGlyphMixin {
 
         float x0 = x + left;
         float x1 = x + right;
-        float top = up - 3.0F;
-        float bottom = down - 3.0F;
-        float y0 = y + top;
-        float y1 = y + bottom;
-        float slantTop = italic ? 1.0F - 0.25F * top : 0.0F;
-        float slantBottom = italic ? 1.0F - 0.25F * bottom : 0.0F;
+        float y0 = y + up;
+        float y1 = y + down;
+        float slantTop = italic ? 1.0F - 0.25F * up : 0.0F;
+        float slantBottom = italic ? 1.0F - 0.25F * down : 0.0F;
 
-        buffer.vertex(matrix, x0 + slantTop, y0, 0.0F).color(red, green, blue, alpha).uv(u0, v0).uv2(packedLight).endVertex();
-        buffer.vertex(matrix, x0 + slantBottom, y1, 0.0F).color(red, green, blue, alpha).uv(u0, v1).uv2(packedLight).endVertex();
-        buffer.vertex(matrix, x1 + slantBottom, y1, 0.0F).color(red, green, blue, alpha).uv(u1, v1).uv2(packedLight).endVertex();
-        buffer.vertex(matrix, x1 + slantTop, y0, 0.0F).color(red, green, blue, alpha).uv(u1, v0).uv2(packedLight).endVertex();
+        buffer.addVertex(matrix, x0 + slantTop, y0, 0.0F).setColor(red, green, blue, alpha).setUv(u0, v0).setLight(packedLight);
+        buffer.addVertex(matrix, x0 + slantBottom, y1, 0.0F).setColor(red, green, blue, alpha).setUv(u0, v1).setLight(packedLight);
+        buffer.addVertex(matrix, x1 + slantBottom, y1, 0.0F).setColor(red, green, blue, alpha).setUv(u1, v1).setLight(packedLight);
+        buffer.addVertex(matrix, x1 + slantTop, y0, 0.0F).setColor(red, green, blue, alpha).setUv(u1, v0).setLight(packedLight);
         ci.cancel();
     }
 }
