@@ -29,7 +29,7 @@ public class ModClientConfig {
     static {
         BUILDER.push(DragonLib.MODID + "_client_config");
         SMOOTH_TEXT = BUILDER.comment("EXPERIMENTAL: When enabled, text is rendered with smooth edges, which improves readability with small font sizes or at far distances and reduces visual noise. PLEASE NOTE: Turn this option OFF, if it is causing issues with text rendering. (Default: AUTO, AUTO = Disabled when using shader packs)")
-            .defineEnum("experimental.smooth_text", ETextRenderingMode.AUTO);
+            .defineEnum("experimental.smooth_text", ETextRenderingMode.OFF);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }
@@ -38,7 +38,7 @@ public class ModClientConfig {
         try {
             return SMOOTH_TEXT.get();
         } catch (Throwable e) {
-            return ETextRenderingMode.AUTO;
+            return ETextRenderingMode.OFF;
         }
     }
 }
