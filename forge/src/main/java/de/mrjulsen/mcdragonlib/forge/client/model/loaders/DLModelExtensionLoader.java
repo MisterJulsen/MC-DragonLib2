@@ -25,21 +25,15 @@ import com.google.gson.JsonObject;
 import de.mrjulsen.mcdragonlib.DragonLib;
 import de.mrjulsen.mcdragonlib.client.model.extension.DLFaceData;
 import de.mrjulsen.mcdragonlib.client.model.extension.DLFaceKey;
-import net.minecraft.client.renderer.block.model.BlockElement;
-import net.minecraft.client.renderer.block.model.BlockElementFace;
-import net.minecraft.client.renderer.block.model.BlockFaceUV;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
-import net.minecraftforge.client.model.ForgeFaceData;
 import net.minecraftforge.client.model.geometry.IGeometryLoader;
 import org.apache.commons.lang3.mutable.MutableInt;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class DLModelExtensionLoader implements IGeometryLoader<DLUnbakedModelExtension> {

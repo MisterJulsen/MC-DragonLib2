@@ -24,9 +24,9 @@ import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.math.Axis;
 import de.mrjulsen.mcdragonlib.DragonLib;
 import de.mrjulsen.mcdragonlib.client.model.ModelContext;
-import de.mrjulsen.mcdragonlib.client.model.mesh.BasicMesh;
-import de.mrjulsen.mcdragonlib.client.model.mesh.DLModel;
-import de.mrjulsen.mcdragonlib.client.model.mesh.Mesh;
+import de.mrjulsen.mcdragonlib.client.model.v2.DLModel;
+import de.mrjulsen.mcdragonlib.client.model.v2.Mesh;
+import de.mrjulsen.mcdragonlib.client.model.v2.ModelType;
 import de.mrjulsen.mcdragonlib.util.TextUtils;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -82,10 +82,8 @@ public final class GuiUtils {
 
     private static final DLModel BLOCK_STATE_MODEL = new DLModel() {
         @Override
-        protected Mesh getMesh(ModelType type, BakedModel originalModel, BlockState state, RandomSource random, ModelContext context) {
-            Mesh mesh = BasicMesh.fromBlock(state, random);
-            mesh.rotate(Axis.ZP.rotationDegrees(180), new Vector3f(0.5f));
-            return mesh;
+        protected Mesh createMesh(ModelType type, BakedModel originalModel, BlockState state, RandomSource random, ModelContext context) {
+            return Mesh.fromBlock(state, random).rotate(Axis.ZP.rotationDegrees(180), new Vector3f(0.5f));
         }
     };
 
@@ -878,6 +876,24 @@ public final class GuiUtils {
         model(g, BLOCK_STATE_MODEL, x, y, scale, state, renderType, transformation, light);
     }
 
+    /** @deprecated Use {@link #model(DLGuiGraphics, DLModel, double, double, BlockState, RenderType)}. */
+    @Deprecated
+    public static void model(DLGuiGraphics g, de.mrjulsen.mcdragonlib.client.model.mesh.DLModel model, double x, double y, BlockState state, RenderType renderType) {
+        model(g, (DLModel) model, x, y, state, renderType);
+    }
+
+    /** @deprecated Use {@link #model(DLGuiGraphics, DLModel, double, double, float, BlockState, RenderType, int)}. */
+    @Deprecated
+    public static void model(DLGuiGraphics g, de.mrjulsen.mcdragonlib.client.model.mesh.DLModel model, double x, double y, float scale, BlockState state, RenderType renderType, int light) {
+        model(g, (DLModel) model, x, y, scale, state, renderType, light);
+    }
+
+    /** @deprecated Use {@link #model(DLGuiGraphics, DLModel, double, double, float, BlockState, RenderType, Matrix4f, int)}. */
+    @Deprecated
+    public static void model(DLGuiGraphics g, de.mrjulsen.mcdragonlib.client.model.mesh.DLModel model, double x, double y, float scale, BlockState state, RenderType renderType, Matrix4f transformation, int light) {
+        model(g, (DLModel) model, x, y, scale, state, renderType, transformation, light);
+    }
+
     /**
      * Draws a {@link DLModel} with its front lower left corner on {@code x}/{@code y}, 16 pixels per block.
      */
@@ -917,7 +933,7 @@ public final class GuiUtils {
         pose.mulPoseMatrix((new Matrix4f()).scaling(s, s, s));
         pose.mulPoseMatrix(transformation);
         MultiBufferSource.BufferSource buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
-        model.render(pose.last(), buffersource.getBuffer(renderType), DLModel.ModelType.BLOCK, state, ModelContext.EMPTY, DLColor.WHITE, light, 0);
+        model.render(pose.last(), buffersource.getBuffer(renderType), ModelType.BLOCK, state, ModelContext.EMPTY, 0xFFFFFF, light, 0);
         buffersource.endBatch();
         pose.popPose();
         Lighting.setupFor3DItems();

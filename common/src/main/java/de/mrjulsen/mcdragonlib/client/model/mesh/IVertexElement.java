@@ -20,6 +20,10 @@ package de.mrjulsen.mcdragonlib.client.model.mesh;
 
 import org.joml.Vector3f;
 
+/**
+ * @deprecated Use {@link de.mrjulsen.mcdragonlib.client.model.v2.Quad}.
+ */
+@Deprecated
 public interface IVertexElement {
     Vector3f getPos();
 }

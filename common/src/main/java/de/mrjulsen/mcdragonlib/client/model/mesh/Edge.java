@@ -23,6 +23,10 @@ import java.util.List;
 import java.util.function.UnaryOperator;
 
 
+/**
+ * @deprecated Use {@link de.mrjulsen.mcdragonlib.client.model.v2.Quad}. Edges are not part of the v2 API.
+ */
+@Deprecated
 public class Edge implements ITransformable<Edge> {
     private final List<Vertex> vertices = Arrays.asList(new Vertex[2]);
 

@@ -18,6 +18,10 @@
 
 package de.mrjulsen.mcdragonlib.client.model.mesh;
 
+/**
+ * @deprecated Use {@link de.mrjulsen.mcdragonlib.client.model.v2.Quad#uvRotation(int)}.
+ */
+@Deprecated
 public enum Rotation {
     R0(0, 0),
     R90(90, 1),

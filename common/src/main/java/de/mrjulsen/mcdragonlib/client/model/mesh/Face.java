@@ -55,6 +55,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.BlockAndTintGetter;
 
+/**
+ * @deprecated Use {@link de.mrjulsen.mcdragonlib.client.model.v2.Quad}.
+ */
+@Deprecated
 public class Face implements ITransformable<Face> {    
 
     private final List<FaceVertex> corners = Arrays.asList(new FaceVertex[CornerType.values().length]);

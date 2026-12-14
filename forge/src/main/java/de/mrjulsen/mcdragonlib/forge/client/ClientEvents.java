@@ -26,7 +26,7 @@ import java.util.function.Function;
 import de.mrjulsen.mcdragonlib.DragonLib;
 import de.mrjulsen.mcdragonlib.client.model.DLBlockModelRegistry;
 import de.mrjulsen.mcdragonlib.client.model.DLBlockModelRegistry.ICustomModelFactory;
-import de.mrjulsen.mcdragonlib.client.model.mesh.DLModel.ModelType;
+import de.mrjulsen.mcdragonlib.client.model.v2.ModelType;
 import de.mrjulsen.mcdragonlib.events.client.ModelEvents;
 import de.mrjulsen.mcdragonlib.events.client.ModelEvents.ModifyModels;
 import de.mrjulsen.mcdragonlib.events.client.ModelReplacements;
@@ -140,11 +140,11 @@ public final class ClientEvents {
             if (r.getModelFactory() != null && !r.getStates().isEmpty()) {
                 for (BlockState state : r.getStates()) {
                     ModelResourceLocation location = BlockModelShaper.stateToModelLocation(state);
-                    if (r.getType() == ModelType.ITEM) {
+                    if (r.modelType() == ModelType.ITEM) {
                         location = new ModelResourceLocation(location, "inventory");
                     }
                     BakedModel originalModel = registry.get(location);
-                    DLBlockModelRegistry.setOriginalModel(r.getType(), state, originalModel);
+                    DLBlockModelRegistry.setOriginalModel(r.modelType(), state, originalModel);
                     DynamicBakedModel newModel = new DynamicBakedModel(originalModel, state, r.getModelFactory().get());
                     registry.put(location, newModel);
                 }

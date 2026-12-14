@@ -32,8 +32,8 @@ import org.jetbrains.annotations.ApiStatus.Internal;
 
 import com.google.common.collect.ImmutableMap;
 
-import de.mrjulsen.mcdragonlib.client.model.mesh.DLModel;
-import de.mrjulsen.mcdragonlib.client.model.mesh.DLModel.ModelType;
+import de.mrjulsen.mcdragonlib.client.model.v2.DLModel;
+import de.mrjulsen.mcdragonlib.client.model.v2.ModelType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.resources.model.BakedModel;
@@ -57,19 +57,29 @@ public class DLBlockModelRegistry implements ResourceManagerReloadListener {
 
     public static interface ICustomModelFactory {
         Collection<BlockState> getStates();
-        Supplier<DLModel> getModelFactory();
-        ModelType getType();
+        Supplier<? extends DLModel> getModelFactory();
+
+        /** Implement at least one of {@link #modelType()} and {@link #getType()}. */
+        default ModelType modelType() {
+            return getType().toV2();
+        }
+
+        /** @deprecated Use {@link #modelType()}. */
+        @Deprecated
+        default de.mrjulsen.mcdragonlib.client.model.mesh.DLModel.ModelType getType() {
+            return de.mrjulsen.mcdragonlib.client.model.mesh.DLModel.ModelType.fromV2(modelType());
+        }
     }
 
     private static abstract class AbstractModelFactory implements ICustomModelFactory {
-        private final Supplier<DLModel> modelFactory;
+        private final Supplier<? extends DLModel> modelFactory;
 
-        public AbstractModelFactory(Supplier<DLModel> modelFactory) {
+        public AbstractModelFactory(Supplier<? extends DLModel> modelFactory) {
             this.modelFactory = modelFactory;
         }
 
         @Override
-        public Supplier<DLModel> getModelFactory() {
+        public Supplier<? extends DLModel> getModelFactory() {
             return modelFactory;
         }
     }
@@ -78,7 +88,7 @@ public class DLBlockModelRegistry implements ResourceManagerReloadListener {
 
         private final Supplier<Block> block;
 
-        public BlockModelFactory(Supplier<Block> block, Supplier<DLModel> modelFactory) {
+        public BlockModelFactory(Supplier<Block> block, Supplier<? extends DLModel> modelFactory) {
             super(modelFactory);
             this.block = block;
         }
@@ -89,7 +99,7 @@ public class DLBlockModelRegistry implements ResourceManagerReloadListener {
         }
 
         @Override
-        public ModelType getType() {
+        public ModelType modelType() {
             return ModelType.BLOCK;
         }
     }
@@ -98,7 +108,7 @@ public class DLBlockModelRegistry implements ResourceManagerReloadListener {
 
         private final Supplier<Collection<BlockState>> blockStates;
 
-        public BlockStateModelFactory(Supplier<Collection<BlockState>> blockStates, Supplier<DLModel> modelFactory) {
+        public BlockStateModelFactory(Supplier<Collection<BlockState>> blockStates, Supplier<? extends DLModel> modelFactory) {
             super(modelFactory);
             this.blockStates = blockStates;
         }
@@ -109,7 +119,7 @@ public class DLBlockModelRegistry implements ResourceManagerReloadListener {
         }
 
         @Override
-        public ModelType getType() {
+        public ModelType modelType() {
             return ModelType.BLOCK;
         }
     }
@@ -118,7 +128,7 @@ public class DLBlockModelRegistry implements ResourceManagerReloadListener {
 
         private final Supplier<BlockState> itemBlockState;
 
-        public BlockItemModelFactory(Supplier<BlockState> itemBlockState, Supplier<DLModel> modelFactory) {
+        public BlockItemModelFactory(Supplier<BlockState> itemBlockState, Supplier<? extends DLModel> modelFactory) {
             super(modelFactory);
             this.itemBlockState = itemBlockState;
         }
@@ -129,7 +139,7 @@ public class DLBlockModelRegistry implements ResourceManagerReloadListener {
         }
 
         @Override
-        public ModelType getType() {
+        public ModelType modelType() {
             return ModelType.ITEM;
         }
     }
@@ -141,7 +151,7 @@ public class DLBlockModelRegistry implements ResourceManagerReloadListener {
      * @param itemModelFactory The new model for the {@link BlockItem} or {@code null} if the original model should be used.
      * For items the default {@link BlockState} from {@link Block#defaultBlockState()} will be used.
      */
-    public static void registerForBlock(Supplier<Block> block, Supplier<DLModel> blockModelFactory, Supplier<DLModel> itemModelFactory) {
+    public static void registerForBlock(Supplier<Block> block, Supplier<? extends DLModel> blockModelFactory, Supplier<? extends DLModel> itemModelFactory) {
         if (blockModelFactory != null) customModels.add(new BlockModelFactory(block, blockModelFactory));
         if (itemModelFactory != null) customModels.add(new BlockItemModelFactory(() -> block.get().defaultBlockState(), itemModelFactory));
     }
@@ -151,7 +161,7 @@ public class DLBlockModelRegistry implements ResourceManagerReloadListener {
      * @param blockStates The block states for which the models should be replaced.
      * @param modelFactory The new model for the given states or {@code null} if the original model should be used.
      */
-    public static void registerForStates(Supplier<Collection<BlockState>> blockStates, Supplier<DLModel> modelFactory) {
+    public static void registerForStates(Supplier<Collection<BlockState>> blockStates, Supplier<? extends DLModel> modelFactory) {
         customModels.add(new BlockStateModelFactory(blockStates, modelFactory));
     }
     
@@ -160,7 +170,7 @@ public class DLBlockModelRegistry implements ResourceManagerReloadListener {
      * @param itemBlockState The {@link BlockState} which should be used as a reference when building the item model.
      * @param modelFactory The new model for the {@link BlockItem} or {@code null} if the original model should be used.
      */
-    public static void registerForBlockItem(Supplier<BlockState> itemBlockState, Supplier<DLModel> modelFactory) {
+    public static void registerForBlockItem(Supplier<BlockState> itemBlockState, Supplier<? extends DLModel> modelFactory) {
         customModels.add(new BlockItemModelFactory(itemBlockState, modelFactory));
     }
 
@@ -197,7 +207,7 @@ public class DLBlockModelRegistry implements ResourceManagerReloadListener {
             if (factory.getModelFactory() != null) {
                 for (BlockState state : factory.getStates()) {
                     ResourceLocation location = BlockModelShaper.stateToModelLocation(state);
-                    if (factory.getType() == ModelType.ITEM) {
+                    if (factory.modelType() == ModelType.ITEM) {
                         location = new ModelResourceLocation(location, "inventory");
                     }
                     mapped.put(location, new ModelRegistryData(factory, state));
@@ -221,6 +231,16 @@ public class DLBlockModelRegistry implements ResourceManagerReloadListener {
      * stored as original model.
      */
     public static void setOriginalModel(ModelType type, BlockState state, BakedModel model) {
+        setOriginalModelInternal(type, state, model);
+    }
+
+    /** @deprecated Use {@link #setOriginalModel(ModelType, BlockState, BakedModel)}. */
+    @Deprecated
+    public static void setOriginalModel(de.mrjulsen.mcdragonlib.client.model.mesh.DLModel.ModelType type, BlockState state, BakedModel model) {
+        setOriginalModelInternal(type.toV2(), state, model);
+    }
+
+    private static void setOriginalModelInternal(ModelType type, BlockState state, BakedModel model) {
         if (state == null || model instanceof IDynamicBakedModel) {
             return;
         }
@@ -237,6 +257,12 @@ public class DLBlockModelRegistry implements ResourceManagerReloadListener {
      */
     public static BakedModel getOriginalModel(BlockState state) {
         return getOriginalModel(ModelType.BLOCK, state);
+    }
+
+    /** @deprecated Use {@link #getOriginalModel(ModelType, BlockState)}. */
+    @Deprecated
+    public static BakedModel getOriginalModel(de.mrjulsen.mcdragonlib.client.model.mesh.DLModel.ModelType type, BlockState state) {
+        return getOriginalModel(type.toV2(), state);
     }
 
     public static BakedModel getOriginalModel(ModelType type, BlockState state) {

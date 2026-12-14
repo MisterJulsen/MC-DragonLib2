@@ -29,6 +29,10 @@ import org.joml.Vector3f;
 
 import net.minecraft.core.Direction;
 
+/**
+ * @deprecated Use {@link de.mrjulsen.mcdragonlib.client.model.v2.Mesh#box}.
+ */
+@Deprecated
 public class CubeMesh extends Mesh {
 
     public CubeMesh(Vector3f position) {

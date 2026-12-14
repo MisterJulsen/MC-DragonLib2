@@ -31,8 +31,8 @@ import org.jetbrains.annotations.Nullable;
 import de.mrjulsen.mcdragonlib.client.model.ICustomModelBlockEntity;
 import de.mrjulsen.mcdragonlib.client.model.IDynamicBakedModel;
 import de.mrjulsen.mcdragonlib.client.model.ModelContext;
-import de.mrjulsen.mcdragonlib.client.model.mesh.DLModel;
-import de.mrjulsen.mcdragonlib.client.model.mesh.DLModel.ModelType;
+import de.mrjulsen.mcdragonlib.client.model.v2.DLModel;
+import de.mrjulsen.mcdragonlib.client.model.v2.ModelType;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
@@ -66,7 +66,7 @@ public class DynamicBakedModel implements BakedModel, IDynamicBakedModel {
     }
 
     @Override
-    public DLModel getModel() {
+    public DLModel getDynamicModel() {
         return newModel;
     }
 
@@ -77,7 +77,7 @@ public class DynamicBakedModel implements BakedModel, IDynamicBakedModel {
 
     @Override
     public @NotNull List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @NotNull RandomSource rand, @NotNull ModelData data, @Nullable RenderType renderType) {
-        ModelType type = ModelType.isItem(state == null);
+        ModelType type = ModelType.of(state == null);
         return newModel.getQuads(type, getOriginalModel(), state == null ? defaultState : state, rand, renderType, side, data.has(MODEL_CONTEXT_PROPERTY) ? data.get(MODEL_CONTEXT_PROPERTY) : ModelContext.EMPTY);
     }
     @Override

@@ -18,10 +18,20 @@
 
 package de.mrjulsen.mcdragonlib.client.model;
 
-import de.mrjulsen.mcdragonlib.client.model.mesh.DLModel;
+import de.mrjulsen.mcdragonlib.client.model.v2.DLModel;
 import net.minecraft.client.resources.model.BakedModel;
 
 public interface IDynamicBakedModel {
     BakedModel getOriginalModel();
-    DLModel getModel();
+
+    /** The dynamic model that produces the quads. */
+    DLModel getDynamicModel();
+
+    /**
+     * @deprecated Use {@link #getDynamicModel()}. Returns {@code null} if the model is not a legacy model.
+     */
+    @Deprecated
+    default de.mrjulsen.mcdragonlib.client.model.mesh.DLModel getModel() {
+        return getDynamicModel() instanceof de.mrjulsen.mcdragonlib.client.model.mesh.DLModel legacy ? legacy : null;
+    }
 }

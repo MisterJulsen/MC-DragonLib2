@@ -24,6 +24,10 @@ import org.joml.Vector3f;
 
 import de.mrjulsen.mcdragonlib.util.DLColor;
 
+/**
+ * @deprecated Use {@link de.mrjulsen.mcdragonlib.client.model.v2.Quad} (vertex data is stored in the quad).
+ */
+@Deprecated
 public class Vertex implements IVertexElement {
 
     private Vector3f pos = new Vector3f();

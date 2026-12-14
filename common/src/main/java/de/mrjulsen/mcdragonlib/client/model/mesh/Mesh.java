@@ -29,6 +29,10 @@ import de.mrjulsen.mcdragonlib.client.model.ModelUtils;
 import de.mrjulsen.mcdragonlib.client.util.DLGraphics;
 import net.minecraft.core.Direction;
 
+/**
+ * @deprecated Use {@link de.mrjulsen.mcdragonlib.client.model.v2.Mesh}.
+ */
+@Deprecated
 public abstract class Mesh implements ITransformable<Mesh> {
 
     protected final List<Vertex> vertices;

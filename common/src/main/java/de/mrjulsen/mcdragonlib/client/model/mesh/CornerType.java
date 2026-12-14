@@ -19,6 +19,10 @@
 package de.mrjulsen.mcdragonlib.client.model.mesh;
 
 
+/**
+ * @deprecated Use the vertex indices {@link de.mrjulsen.mcdragonlib.client.model.v2.Quad#TOP_LEFT} etc..
+ */
+@Deprecated
 public enum CornerType {
     TOP_LEFT    ((byte)0, new float[] { 0, 0 }),
     BOTTOM_LEFT ((byte)1, new float[] { 0, 1 }),

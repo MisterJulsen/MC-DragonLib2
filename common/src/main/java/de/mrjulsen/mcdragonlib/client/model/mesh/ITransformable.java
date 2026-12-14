@@ -30,6 +30,10 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+/**
+ * @deprecated Use {@link de.mrjulsen.mcdragonlib.client.model.v2.Transformable}.
+ */
+@Deprecated
 public interface ITransformable<T extends ITransformable<T>> {
     List<? extends IVertexElement> getTransformableElements();
 

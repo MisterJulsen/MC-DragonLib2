@@ -197,6 +197,8 @@ public final class ModelUtils
         return Direction.getNearest(v2.x, v2.y, v2.z);
     }
 
+    /** @deprecated Only used by the legacy mesh API. */
+    @Deprecated
     public static Vector3f fillNormal(FaceVertex[] vertices) {
         Vector3f v1 = new Vector3f(vertices[3].getVertex().getPos());
         Vector3f t1 = new Vector3f(vertices[1].getVertex().getPos());

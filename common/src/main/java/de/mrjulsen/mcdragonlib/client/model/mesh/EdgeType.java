@@ -19,6 +19,10 @@
 package de.mrjulsen.mcdragonlib.client.model.mesh;
 
 
+/**
+ * @deprecated Use {@link de.mrjulsen.mcdragonlib.client.model.v2.Quad}. Edges are not part of the v2 API.
+ */
+@Deprecated
 public enum EdgeType {
     LEFT((byte)0),
     BOTTOM((byte)1),

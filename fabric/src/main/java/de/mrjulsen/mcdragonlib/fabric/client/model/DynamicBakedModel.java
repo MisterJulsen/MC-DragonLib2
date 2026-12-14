@@ -30,8 +30,8 @@ import de.mrjulsen.mcdragonlib.client.model.ModelContext;
 import de.mrjulsen.mcdragonlib.client.model.extension.DLBakedQuad;
 import de.mrjulsen.mcdragonlib.client.model.extension.DLFaceData;
 import de.mrjulsen.mcdragonlib.client.model.extension.fabric.DLBakedQuadImpl;
-import de.mrjulsen.mcdragonlib.client.model.mesh.DLModel;
-import de.mrjulsen.mcdragonlib.client.model.mesh.DLModel.ModelType;
+import de.mrjulsen.mcdragonlib.client.model.v2.DLModel;
+import de.mrjulsen.mcdragonlib.client.model.v2.ModelType;
 import de.mrjulsen.mcdragonlib.fabric.client.model.loaders.DLBakedModelExtension;
 import net.fabricmc.fabric.api.renderer.v1.Renderer;
 import net.fabricmc.fabric.api.renderer.v1.RendererAccess;
@@ -126,7 +126,7 @@ public class DynamicBakedModel extends ForwardingBakedModel implements IDynamicB
     }
 
     @Override
-    public DLModel getModel() {
+    public DLModel getDynamicModel() {
         return newModel;
     }
 
