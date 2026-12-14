@@ -21,6 +21,9 @@
     ],
     "client": [
       "${maven_group}.fabric.client.ClientEventsFabric"
+    ],
+    "jei_mod_plugin": [
+      "${maven_group}.compat.jei.DragonLibJeiPlugin"
     ]
   },
   "mixins": [
