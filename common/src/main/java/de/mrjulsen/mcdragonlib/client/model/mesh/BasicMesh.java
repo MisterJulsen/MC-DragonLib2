@@ -37,6 +37,10 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
+/**
+ * @deprecated Use {@link de.mrjulsen.mcdragonlib.client.model.v2.Mesh}, e.g. {@code Mesh.fromBakedModel(...)}.
+ */
+@Deprecated
 public class BasicMesh extends Mesh {
 
     public BasicMesh() {

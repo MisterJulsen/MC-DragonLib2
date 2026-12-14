@@ -22,6 +22,10 @@ import org.joml.Vector2f;
 import org.joml.Vector2i;
 import org.joml.Vector3f;
 
+/**
+ * @deprecated Use {@link de.mrjulsen.mcdragonlib.client.model.v2.Quad} (vertex data is stored in the quad).
+ */
+@Deprecated
 public class FaceVertex implements IVertexElement {
 
     private Vertex vertex;

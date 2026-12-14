@@ -22,12 +22,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Queue;
 import java.util.function.Function;
-import java.util.function.Supplier;
 
 import de.mrjulsen.mcdragonlib.DragonLib;
 import de.mrjulsen.mcdragonlib.client.model.DLBlockModelRegistry;
 import de.mrjulsen.mcdragonlib.client.model.DLBlockModelRegistry.ICustomModelFactory;
-import de.mrjulsen.mcdragonlib.client.model.mesh.DLModel.ModelType;
+import de.mrjulsen.mcdragonlib.client.model.v2.ModelType;
 import de.mrjulsen.mcdragonlib.events.client.ModelEvents;
 import de.mrjulsen.mcdragonlib.events.client.ModelEvents.ModifyModels;
 import de.mrjulsen.mcdragonlib.events.client.ModelReplacements;
@@ -42,7 +41,6 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.client.resources.model.UnbakedModel;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -145,11 +143,11 @@ public final class ClientEvents {
             if (r.getModelFactory() != null && !r.getStates().isEmpty()) {
                 for (BlockState state : r.getStates()) {
                     ModelResourceLocation location = BlockModelShaper.stateToModelLocation(state);
-                    if (r.getType() == ModelType.ITEM) {
+                    if (r.modelType() == ModelType.ITEM) {
                         location = new ModelResourceLocation(location.id(), "inventory");
                     }
                     BakedModel originalModel = registry.get(location);
-                    DLBlockModelRegistry.setOriginalModel(r.getType(), state, originalModel);
+                    DLBlockModelRegistry.setOriginalModel(r.modelType(), state, originalModel);
                     DynamicBakedModel newModel = new DynamicBakedModel(originalModel, state, r.getModelFactory().get());
                     registry.put(location, newModel);
                 }

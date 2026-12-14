@@ -19,10 +19,9 @@
 package de.mrjulsen.mcdragonlib.internal;
 
 import de.mrjulsen.mcdragonlib.client.model.ModelContext;
-import de.mrjulsen.mcdragonlib.client.model.mesh.BasicMesh;
-import de.mrjulsen.mcdragonlib.client.model.mesh.DLModel;
-import de.mrjulsen.mcdragonlib.client.model.mesh.Mesh;
-import de.mrjulsen.mcdragonlib.util.DLColor;
+import de.mrjulsen.mcdragonlib.client.model.v2.DLModel;
+import de.mrjulsen.mcdragonlib.client.model.v2.Mesh;
+import de.mrjulsen.mcdragonlib.client.model.v2.ModelType;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,15 +29,9 @@ import net.minecraft.world.level.block.state.BlockState;
 public class TestModel extends DLModel {
 
     @Override
-    protected Mesh getMesh(ModelType type, BakedModel originalModel, BlockState state, RandomSource random, ModelContext context) {
-        Mesh mesh = BasicMesh.fromBakedModel(state, originalModel, random);
-        mesh.getFaces().forEach(f -> {
-            if (f.getTags().contains("Test")) {
-                f.setColor(DLColor.RED);
-            }
-        });
+    protected Mesh createMesh(ModelType type, BakedModel originalModel, BlockState state, RandomSource random, ModelContext context) {
+        Mesh mesh = Mesh.fromBakedModel(originalModel, state, random);
+        mesh.filter(q -> q.hasTag("Test")).each(q -> q.color(0xFFFF0000));
         return mesh;
     }
-
-
 }
