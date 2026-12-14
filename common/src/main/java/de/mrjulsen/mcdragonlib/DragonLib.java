@@ -20,7 +20,6 @@ package de.mrjulsen.mcdragonlib;
 
 import com.google.common.base.Suppliers;
 import com.google.gson.Gson;
-import com.mojang.blaze3d.platform.InputConstants;
 import de.mrjulsen.mcdragonlib.client.DLOverlayManager;
 import de.mrjulsen.mcdragonlib.client.gui.v2.window.DLHudManager;
 import de.mrjulsen.mcdragonlib.commands.DebugCommand;
@@ -47,14 +46,12 @@ import dev.architectury.event.events.common.TickEvent;
 import dev.architectury.platform.Mod;
 import dev.architectury.platform.Platform;
 import dev.architectury.registry.ReloadListenerRegistry;
-import dev.architectury.registry.client.keymappings.KeyMappingRegistry;
 import dev.architectury.registry.client.rendering.BlockEntityRendererRegistry;
 import dev.architectury.registry.registries.Registrar;
 import dev.architectury.registry.registries.RegistrarManager;
 import dev.architectury.registry.registries.RegistrySupplier;
 import dev.architectury.utils.Env;
 import net.fabricmc.api.EnvType;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -75,7 +72,6 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.function.Supplier;
 
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -158,7 +154,6 @@ public class DragonLib {
         TimeSystemSync.init();
         NetworkHandshake.init();
         //ModMenuTypes.register();
-
         
 
         if (Platform.getEnv() == EnvType.CLIENT) {

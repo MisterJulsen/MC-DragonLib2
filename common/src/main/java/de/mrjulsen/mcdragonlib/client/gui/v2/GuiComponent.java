@@ -1247,6 +1247,14 @@ public abstract class GuiComponent implements IGuiEventDispatcher<GuiComponent>,
     }
 
     /**
+     * Whether this component ignores depth reserved by siblings drawn before it, see
+     * DLGuiGraphics#reserveZ. Only for components that never overlap each other.
+     */
+    public boolean sharesDepth() {
+        return false;
+    }
+
+    /**
      * Draws this component, below its children. Coordinates are local, so the origin is the top left
      * corner of this component.
      */

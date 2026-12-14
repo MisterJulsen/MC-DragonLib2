@@ -31,7 +31,9 @@ import de.mrjulsen.mcdragonlib.DragonLib;
 import de.mrjulsen.mcdragonlib.client.gui.v2.GuiComponent;
 import de.mrjulsen.mcdragonlib.client.gui.v2.Tooltip;
 import de.mrjulsen.mcdragonlib.client.gui.v2.dnd.DragSession;
+import de.mrjulsen.mcdragonlib.client.gui.v2.input.HitTester;
 import de.mrjulsen.mcdragonlib.client.gui.v2.input.Hotkeys;
+import de.mrjulsen.mcdragonlib.client.gui.v2.input.InputKind;
 import de.mrjulsen.mcdragonlib.client.gui.v2.input.InputRouter;
 import de.mrjulsen.mcdragonlib.client.gui.v2.render.DLGuiGraphics;
 import de.mrjulsen.mcdragonlib.util.properties.BooleanProperty;
@@ -591,6 +593,21 @@ public class DLWindowManager {
             }
         }
         return closed;
+    }
+
+    /**
+     * Closes all light dismiss popups, as a click outside of them would.
+     */
+    public void dismissLightPopups() {
+        dismissLightPopups(null);
+    }
+
+    /**
+     * The innermost component a click at this position would hit, respecting popups and modal layers,
+     * or null if there is none.
+     */
+    public GuiComponent componentAt(double screenX, double screenY) {
+        return HitTester.topmostAt(pointerRoot(screenX, screenY), screenX, screenY, InputKind.CLICK);
     }
 
     private GuiComponent pointerRoot(double screenX, double screenY) {

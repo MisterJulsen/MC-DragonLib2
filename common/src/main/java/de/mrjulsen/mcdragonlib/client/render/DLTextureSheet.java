@@ -38,6 +38,7 @@ public class DLTextureSheet {
     public static final DLTextureSheet VANILLA_SCROLLBAR = new DLTextureSheet(new ResourceLocation(DragonLib.MODID, "textures/gui/vanilla_scrollbar.png"));
 
     public static final String SPRITE_NAME_WINDOW_ROUNDED = "window_rounded";
+    public static final String SPRITE_NAME_SLOT = "slot";
     
     private final ResourceLocation location;
     private final Supplier<DLTextureSheetData> metadata = Suppliers.memoize(() -> {

@@ -48,6 +48,7 @@ subprojects {
             }
         }
         maven { url 'https://maven.isxander.dev/releases' }
+        maven { url = "https://maven.blamejared.com/" } // JEI
         maven { url = "https://api.modrinth.com/maven" // Iris
             content {
                 includeGroup "maven.modrinth"

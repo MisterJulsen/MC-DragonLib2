@@ -64,6 +64,7 @@ public final class DLGuiGraphics {
 
     private double zStep = 1.0D;
     private double zCursor;
+    private double zFloor;
     private double appliedZ;
     private double[] zStack = new double[INITIAL_DEPTH];
     private int zDepth;
@@ -98,6 +99,7 @@ public final class DLGuiGraphics {
         this.clip = screenBounds;
         this.clipDepth = 0;
         this.zCursor = 0;
+        this.zFloor = 0;
         this.appliedZ = 0;
         this.zDepth = 0;
         this.originDepth = 0;
@@ -289,6 +291,21 @@ public final class DLGuiGraphics {
     }
 
     /**
+     * The frontmost depth used so far in this frame. Drawing above it lands on top of everything.
+     */
+    public double zCursor() {
+        return Math.max(zCursor, zFloor);
+    }
+
+    /**
+     * Makes sure that whatever is drawn next, except components that share depth, starts at least this
+     * far in front of the current depth. For content drawn with its own depth offsets, like items.
+     */
+    public void reserveZ(double depth) {
+        zFloor = Math.max(zFloor, appliedZ + depth);
+    }
+
+    /**
      * Remembers the current depth, to be restored by {@link #popZ()}.
      */
     public void pushZ() {
@@ -309,7 +326,11 @@ public final class DLGuiGraphics {
      * never goes backwards within a frame, which keeps siblings from fighting over the same depth.
      */
     public void advanceZ(double amount) {
-        zCursor += amount;
+        advanceZ(amount, true);
+    }
+
+    private void advanceZ(double amount, boolean respectReserved) {
+        zCursor = (respectReserved ? Math.max(zCursor, zFloor) : zCursor) + amount;
         pose().translate(0, 0, zCursor - appliedZ);
         appliedZ = zCursor;
     }
@@ -329,7 +350,7 @@ public final class DLGuiGraphics {
         }
         pushOrigin(t.screenX(), t.screenY(), t.contentScale());
         pushZ();
-        advanceZ(zStep);
+        advanceZ(zStep, !component.sharesDepth());
     }
 
     public void endComponent(GuiComponent component) {
