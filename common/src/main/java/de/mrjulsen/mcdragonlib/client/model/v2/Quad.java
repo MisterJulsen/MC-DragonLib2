@@ -26,6 +26,7 @@ import java.util.Objects;
 import java.util.function.Function;
 import java.util.function.IntUnaryOperator;
 
+import de.mrjulsen.mcdragonlib.util.DLUtils;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
@@ -76,7 +77,7 @@ import net.minecraft.world.inventory.InventoryMenu;
 public final class Quad implements Transformable<Quad> {
 
     /** Used when no texture was set: a plain white sprite on the block atlas. */
-    public static final Material DEFAULT_MATERIAL = new Material(InventoryMenu.BLOCK_ATLAS, new ResourceLocation(DragonLib.MODID, "block/white"));
+    public static final Material DEFAULT_MATERIAL = new Material(InventoryMenu.BLOCK_ATLAS, DLUtils.resourceLocation(DragonLib.MODID, "block/white"));
 
     public static final int TOP_LEFT = 0;
     public static final int BOTTOM_LEFT = 1;
@@ -815,14 +816,12 @@ public final class Quad implements Transformable<Quad> {
             }
             int c = colors[i];
             float b = brightness[i];
-            consumer.vertex(
-                p.x(), p.y(), p.z(),
-                (c >> 16 & 0xFF) / 255f * tr * b, (c >> 8 & 0xFF) / 255f * tg * b, (c & 0xFF) / 255f * tb * b, (c >>> 24) / 255f,
-                u0 + uvs[i * 2] * du, v0 + uvs[i * 2 + 1] * dv,
-                overlay,
-                vertexLight[i],
-                n.x(), n.y(), n.z()
-            );
+            consumer.addVertex(p.x(), p.y(), p.z())
+                    .setColor((c >> 16 & 0xFF) / 255f * tr * b, (c >> 8 & 0xFF) / 255f * tg * b, (c & 0xFF) / 255f * tb * b, (c >>> 24) / 255f)
+                    .setUv(u0 + uvs[i * 2] * du, v0 + uvs[i * 2 + 1] * dv)
+                    .setOverlay(overlay)
+                    .setLight(vertexLight[i])
+                    .setNormal(n.x(), n.y(), n.z());
         }
     }
 

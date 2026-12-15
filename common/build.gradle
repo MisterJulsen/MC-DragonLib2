@@ -17,7 +17,7 @@ dependencies {
     modImplementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${rootProject.neoforge_config_api_port_version}"
 
     modCompileOnly("maven.modrinth:iris:${rootProject.iris_version}") { transitive = false }
-    modCompileOnly("mezz.jei:jei-1.20.1-common-api:${rootProject.jei_version}")
+    modCompileOnly("mezz.jei:jei-${rootProject.minecraft_version}-common-api:${rootProject.jei_version}")
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${rootProject.mixin_extras_version}"))
     implementation("io.github.llamalad7:mixinextras-fabric:${rootProject.mixin_extras_version}")
 }

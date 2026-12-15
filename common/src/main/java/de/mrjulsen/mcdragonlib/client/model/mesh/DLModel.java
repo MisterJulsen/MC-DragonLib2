@@ -18,12 +18,9 @@
 
 package de.mrjulsen.mcdragonlib.client.model.mesh;
 
-import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 
-import de.mrjulsen.mcdragonlib.client.model.DLBlockModelRegistry;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -139,40 +136,5 @@ public abstract class DLModel extends de.mrjulsen.mcdragonlib.client.model.v2.DL
 
     public void render(PoseStack.Pose pose, VertexConsumer consumer, @Nullable BlockState state, ModelContext context) {
         render(pose, consumer, ModelType.BLOCK, state, context, DLColor.WHITE, 0, 0);
-    }
-
-    public void render(PoseStack.Pose pose, VertexConsumer consumer, ModelType type, @Nullable BlockState state, ModelContext context, DLColor color, int packedLight, int packedOverlay) {
-        RandomSource randomSource = RandomSource.create();
-        long seed = 42L;
-        BakedModel originalModel = DLBlockModelRegistry.getOriginalModel(type, state);
-        for (RenderType renderType : getSupportedRenderTypes()) {
-            for (Direction direction : Direction.values()) {
-                randomSource.setSeed(seed);
-                renderQuadList(pose, consumer, color, getQuads(type, originalModel, state, randomSource, renderType, direction, context), packedLight, packedOverlay);
-            }
-            randomSource.setSeed(seed);
-            renderQuadList(pose, consumer, color, getQuads(type, originalModel, state, randomSource, renderType, null, context), packedLight, packedOverlay);
-        }
-        
-    }
-
-    private static void renderQuadList(PoseStack.Pose pose, VertexConsumer consumer, DLColor color, List<BakedQuad> quads, int packedLight, int packedOverlay) {
-        BakedQuad bakedQuad;
-        float r;
-        float g;
-        float b;
-        for (Iterator<BakedQuad> iterator = quads.iterator(); iterator.hasNext(); consumer.putBulkData(pose, bakedQuad, r, g, b, packedLight, packedOverlay)) {
-            bakedQuad = (BakedQuad)iterator.next();
-            if (bakedQuad.isTinted()) {
-                r = Mth.clamp(color.getRedF(), 0.0F, 1.0F);
-                g = Mth.clamp(color.getGreenF(), 0.0F, 1.0F);
-                b = Mth.clamp(color.getBlueF(), 0.0F, 1.0F);
-            } else {
-                r = 1.0F;
-                g = 1.0F;
-                b = 1.0F;
-            }
-        }
-
     }
 }

@@ -68,7 +68,7 @@ public class DLSimpleContainerScreen<M extends AbstractContainerMenu> extends DL
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         update();
         this.partialTick = partialTick;
-        renderBackground(graphics);
+        // super.render draws the background (dimming and renderBg) itself.
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.pose().pushPose();
         graphics.pose().translate(0, 0, guiDepthEnd);

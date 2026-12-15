@@ -38,6 +38,8 @@ import net.minecraft.world.inventory.Slot;
  */
 public class DLContainerScreen<M extends AbstractContainerMenu> extends DLAbstractContainerScreen<M> {
 
+    private boolean backgroundRendered;
+
     public DLContainerScreen(M menu, Inventory inventory, Component title, Function<DLWindowManager, DLWindow> initialWindow) {
         super(menu, inventory, title, initialWindow);
     }
@@ -76,15 +78,31 @@ public class DLContainerScreen<M extends AbstractContainerMenu> extends DLAbstra
         update();
         Slot hovered = slotAt(mouseX, mouseY);
         hoveredSlot = hovered;
-        renderBackground(graphics);
+        renderBackground(graphics, mouseX, mouseY, partialTick);
         getWindowManager().render(graphics, font, partialTick, mouseX, mouseY);
 
         graphics.pose().pushPose();
         graphics.pose().translate(0, 0, getWindowManager().graphics().zCursor() + 1);
-        super.render(graphics, mouseX, mouseY, partialTick);
+        backgroundRendered = true;
+        try {
+            super.render(graphics, mouseX, mouseY, partialTick);
+        } finally {
+            backgroundRendered = false;
+        }
         hoveredSlot = hovered;
         renderTooltip(graphics, mouseX, mouseY);
         graphics.pose().popPose();
+    }
+
+    /**
+     * {@link net.minecraft.client.gui.screens.Screen#render} draws the background again. Here that would be
+     * above the windows, so only the call made by {@link #render} before the windows draws it.
+     */
+    @Override
+    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        if (!backgroundRendered) {
+            super.renderBackground(graphics, mouseX, mouseY, partialTick);
+        }
     }
 
     @Override

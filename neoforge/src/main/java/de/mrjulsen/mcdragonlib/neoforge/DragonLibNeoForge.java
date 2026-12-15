@@ -31,7 +31,6 @@ public final class DragonLibNeoForge {
 
     public DragonLibNeoForge(IEventBus modBus, ModContainer cont) {
         container = cont;
-        // Before anything creates a network channel, NeoForge only accepts payloads during its registration event.
         DLNetworkImpl.init(modBus);
         DragonLib.init();
     }

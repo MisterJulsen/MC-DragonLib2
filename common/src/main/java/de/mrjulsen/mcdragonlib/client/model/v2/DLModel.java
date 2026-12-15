@@ -152,7 +152,6 @@ public abstract class DLModel {
 
     /**
      * Returns the quads for one cullface and render type, used by the platform models.
-     *
      * @param renderType ignored for items, which get the quads of all render types
      */
     public final List<BakedQuad> getQuads(ModelType type, BakedModel originalModel, BlockState state, RandomSource random, @Nullable RenderType renderType, @Nullable Direction cullface, ModelContext context) {
@@ -206,14 +205,16 @@ public abstract class DLModel {
 
     /**
      * Renders all quads of all render types into one consumer.
-     *
      * @param tintColor RGB color multiplied with the tinted quads
      */
     public void render(PoseStack.Pose pose, VertexConsumer consumer, ModelType type, @Nullable BlockState state, ModelContext context, int tintColor, int packedLight, int packedOverlay) {
         RandomSource random = RandomSource.create();
         final long seed = 42L;
         BakedModel originalModel = DLBlockModelRegistry.getOriginalModel(type, state);
-        float r = (tintColor >> 16 & 0xFF) / 255f, g = (tintColor >> 8 & 0xFF) / 255f, b = (tintColor & 0xFF) / 255f;
+        float a = (tintColor >> 24 & 0xFF) / 255f;
+        float r = (tintColor >> 16 & 0xFF) / 255f;
+        float g = (tintColor >> 8 & 0xFF) / 255f;
+        float b = (tintColor & 0xFF) / 255f;
         for (RenderType renderType : getSupportedRenderTypes()) {
             for (int i = 0; i <= NO_CULLFACE; i++) {
                 random.setSeed(seed);
@@ -221,11 +222,11 @@ public abstract class DLModel {
                 for (BakedQuad quad : getQuads(type, originalModel, state, random, renderType, cullface, context)) {
                     boolean tinted = quad.isTinted();
                     int light = quad instanceof DLBakedQuad ext && ext.isEmissive() ? LightTexture.FULL_BRIGHT : packedLight;
-                    consumer.putBulkData(pose, quad, tinted ? r : 1, tinted ? g : 1, tinted ? b : 1, light, packedOverlay);
+                    consumer.putBulkData(pose, quad, tinted ? r : 1, tinted ? g : 1, tinted ? b : 1, tinted ? a : 1, light, packedOverlay);
                 }
             }
             if (type.isItem()) {
-                break; // items return the quads of all render types at once
+                break;
             }
         }
     }

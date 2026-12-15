@@ -41,8 +41,10 @@ public class DragonLibJeiPlugin implements IModPlugin {
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
-        registration.addGuiContainerHandler(DLAbstractContainerScreen.class, new IGuiContainerHandler<DLAbstractContainerScreen<?>>() {
+        Class<DLAbstractContainerScreen<?>> clazz = (Class<DLAbstractContainerScreen<?>>) (Class<?>) DLAbstractContainerScreen.class;
+        registration.addGuiContainerHandler(clazz, new IGuiContainerHandler<>() {
             @Override
             public List<Rect2i> getGuiExtraAreas(DLAbstractContainerScreen<?> screen) {
                 return screen.getGuiAreas().stream()
