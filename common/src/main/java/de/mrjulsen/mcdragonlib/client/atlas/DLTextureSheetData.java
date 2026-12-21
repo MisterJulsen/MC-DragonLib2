@@ -103,8 +103,8 @@ public class DLTextureSheetData {
                     v(),
                     width(),
                     height(),
-                    metadata().width(),
-                    metadata().height(),
+                    metadata().textureWidth(),
+                    metadata().textureHeight(),
                     TextureFillMode.STRETCH
             );
         }
@@ -251,11 +251,21 @@ public class DLTextureSheetData {
         return EMPTY_SPRITE;
     }
 
+    @Deprecated
     public int width() {
         return textureSize[0];
     }
 
+    public int textureWidth() {
+        return textureSize[0];
+    }
+
+    @Deprecated
     public int height() {
+        return textureSize[1];
+    }
+
+    public int textureHeight() {
         return textureSize[1];
     }
 
