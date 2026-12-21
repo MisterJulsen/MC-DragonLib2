@@ -158,7 +158,7 @@ public final class DLNetworkManager {
         }
         channel.register(packet.getDelegate());
         packets.put(packet.getName(), packet);
-        LOGGER.info("Registering {} network packet of type {} with id '{}' in '{}'.", packet.getDirection(), packet.getType(), packet.getName(), channelId);
+        LOGGER.debug("Registering {} network packet of type {} with id '{}' in '{}'.", packet.getDirection(), packet.getType(), packet.getName(), channelId);
         return packet;
     }
 
