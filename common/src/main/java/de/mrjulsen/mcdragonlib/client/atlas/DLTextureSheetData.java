@@ -40,39 +40,16 @@ public class DLTextureSheetData {
 
     public static abstract class AbstractSprite {
         private DLTextureSheetData data = EMPTY;
-        void setMetadata(DLTextureSheetData data) {
-            Objects.requireNonNull(data);
-            this.data = data;
-        }
-        public DLTextureSheetData metadata() {
-            return data;
-        }
 
-        @Deprecated(forRemoval = true)
-        public void render(de.mrjulsen.mcdragonlib.client.util.DLGuiGraphics graphics, int x, int y, int w, int h) {
-            render(toModern(graphics), x, y, w, h);
+        protected final int[] uv;
+        protected final int[] size;
+
+        @Deprecated
+        public AbstractSprite() {
+            this(new int[] {0, 0}, new int[] {0, 0});
         }
 
-        @SuppressWarnings("removal")
-        public void render(DLGuiGraphics graphics, int x, int y, int w, int h) {
-            render(graphics.legacy(), x, y, w, h);
-        }
-
-        @Deprecated(forRemoval = true)
-        private static DLGuiGraphics toModern(de.mrjulsen.mcdragonlib.client.util.DLGuiGraphics legacy) {
-            com.mojang.blaze3d.platform.Window window = net.minecraft.client.Minecraft.getInstance().getWindow();
-            DLGuiGraphics graphics = new DLGuiGraphics();
-            graphics.beginFrame(legacy.graphics(), legacy.defaultFont(), legacy.partialTick(), window.getGuiScaledWidth(), window.getGuiScaledHeight(), 0, 0);
-            return graphics;
-        }
-    }
-
-    public static class StretchedSprite extends AbstractSprite {
-
-        private final int[] uv;
-        private final int[] size;
-
-        public StretchedSprite(int[] uv, int[] size) {
+        public AbstractSprite(int[] uv, int[] size) {
             this.uv = uv;
             this.size = size;
         }
@@ -91,6 +68,44 @@ public class DLTextureSheetData {
 
         public int height() {
             return size[1];
+        }
+
+        void setMetadata(DLTextureSheetData data) {
+            Objects.requireNonNull(data);
+            this.data = data;
+        }
+
+        public DLTextureSheetData metadata() {
+            return data;
+        }
+
+        @Deprecated(forRemoval = true)
+        public void render(de.mrjulsen.mcdragonlib.client.util.DLGuiGraphics graphics, int x, int y, int w, int h) {
+            render(toModern(graphics), x, y, w, h);
+        }
+
+        @SuppressWarnings("removal")
+        public void render(DLGuiGraphics graphics, int x, int y, int w, int h) {
+            render(graphics.legacy(), x, y, w, h);
+        }
+
+        public void render(DLGuiGraphics graphics, int x, int y) {
+            render(graphics, x, y, width(), height());
+        }
+
+        @Deprecated(forRemoval = true)
+        private static DLGuiGraphics toModern(de.mrjulsen.mcdragonlib.client.util.DLGuiGraphics legacy) {
+            com.mojang.blaze3d.platform.Window window = net.minecraft.client.Minecraft.getInstance().getWindow();
+            DLGuiGraphics graphics = new DLGuiGraphics();
+            graphics.beginFrame(legacy.graphics(), legacy.defaultFont(), legacy.partialTick(), window.getGuiScaledWidth(), window.getGuiScaledHeight(), 0, 0);
+            return graphics;
+        }
+    }
+
+    public static class StretchedSprite extends AbstractSprite {
+
+        public StretchedSprite(int[] uv, int[] size) {
+            super(uv, size);
         }
 
         @Override
@@ -112,28 +127,8 @@ public class DLTextureSheetData {
 
     public static class TiledSprite extends AbstractSprite {
 
-        private final int[] uv;
-        private final int[] size;
-
         public TiledSprite(int[] uv, int[] size) {
-            this.uv = uv;
-            this.size = size;
-        }
-
-        public int u() {
-            return uv[0];
-        }
-
-        public int v() {
-            return uv[1];
-        }
-
-        public int width() {
-            return size[0];
-        }
-
-        public int height() {
-            return size[1];
+            super(uv, size);
         }
 
         @Override
@@ -155,34 +150,15 @@ public class DLTextureSheetData {
 
     public static class NineSlicedSprite extends AbstractSprite {
 
-        private final int[] uv;
-        private final int[] size;
         private final int[] borderSize;
         private final boolean tiledContent;
         private final boolean tiledBorder;
 
         public NineSlicedSprite(int[] uv, int[] size, int[] borderSize, boolean tiledBorder, boolean tiledContent) {
-            this.uv = uv;
-            this.size = size;
+            super(uv, size);
             this.borderSize = borderSize;
             this.tiledContent = tiledContent;
             this.tiledBorder = tiledBorder;
-        }
-
-        public int u() {
-            return uv[0];
-        }
-
-        public int v() {
-            return uv[1];
-        }
-
-        public int width() {
-            return size[0];
-        }
-
-        public int height() {
-            return size[1];
         }
 
         public int leftBorder() {
@@ -211,7 +187,6 @@ public class DLTextureSheetData {
 
         @Override
         public void render(DLGuiGraphics graphics, int x, int y, int w, int h) {
-
             GuiUtils.texture(graphics, metadata().location(), x, y, leftBorder(), topBorder(), u(), v(), leftBorder(), topBorder(), metadata().textureSize[0], metadata().textureSize[1], tiledBorder() ? TextureFillMode.TILE : TextureFillMode.STRETCH); // Top Left
             GuiUtils.texture(graphics, metadata().location(), x + w - rightBorder(), y, rightBorder(), topBorder(), u() + width() - rightBorder(), v(), rightBorder(), topBorder(), metadata().textureSize[0], metadata().textureSize[1], tiledBorder() ? TextureFillMode.TILE : TextureFillMode.STRETCH); // Top Right
             GuiUtils.texture(graphics, metadata().location(), x, y + h - bottomBorder(), leftBorder(), bottomBorder(), u(), v() + height() - bottomBorder(), leftBorder(), bottomBorder(), metadata().textureSize[0], metadata().textureSize[1], tiledBorder() ? TextureFillMode.TILE : TextureFillMode.STRETCH); // Bottom Left
@@ -223,7 +198,6 @@ public class DLTextureSheetData {
             GuiUtils.texture(graphics, metadata().location(), x + w - rightBorder(), y + topBorder(), rightBorder(), h - topBorder() - bottomBorder(), u() + width() - rightBorder(), v() + topBorder(), rightBorder(), height() - topBorder() - bottomBorder(), metadata().textureSize[0], metadata().textureSize[1], tiledBorder() ? TextureFillMode.TILE : TextureFillMode.STRETCH); // Right
             
             GuiUtils.texture(graphics, metadata().location(), x + rightBorder(), y + rightBorder(), w - rightBorder() - leftBorder(), h - topBorder() - bottomBorder(), u() + rightBorder(), v() + topBorder(), width() - rightBorder() - leftBorder(), height() - topBorder() - bottomBorder(), metadata().textureSize[0], metadata().textureSize[1], tiledContent() ? TextureFillMode.TILE : TextureFillMode.STRETCH);
-
         }
     }
 
