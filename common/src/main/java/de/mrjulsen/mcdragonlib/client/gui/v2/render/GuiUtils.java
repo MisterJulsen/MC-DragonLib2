@@ -941,10 +941,8 @@ public final class GuiUtils {
     }
 
     /**
-     * Draws a vanilla tooltip box with its top left corner on the given position.
-     * Does nothing for an empty line list.
-     * @apiNote Tooltips belong into the deferred tooltip layer, otherwise following content covers them.
-     *
+     * Draws a tooltip next to the given position, using the same offset vanilla applies
+     * to the cursor.
      * @param maxWidth width at which the lines are wrapped
      */
     public static void tooltip(DLGuiGraphics g, double screenX, double screenY, List<? extends FormattedText> lines, int maxWidth) {
@@ -957,10 +955,11 @@ public final class GuiUtils {
     }
 
     /**
-     * Draws a vanilla tooltip box next to the given position, using the same offset vanilla applies
-     * to the cursor, so the position can be the mouse position.
+     * Draws a vanilla tooltip box with the top left corner of its border exactly on the given position,
+     * unless vanilla has to move it to keep it on the screen.
+     * @param maxWidth width at which the lines are wrapped
      */
     public static void tooltipAt(DLGuiGraphics g, double x, double y, List<? extends FormattedText> lines, int maxWidth) {
-        tooltip(g, x - 8, y - 16, lines, maxWidth);
+        tooltip(g, x - 8, y + 16, lines, maxWidth);
     }
 }
