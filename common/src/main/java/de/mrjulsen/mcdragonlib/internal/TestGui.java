@@ -18,6 +18,9 @@
 
 package de.mrjulsen.mcdragonlib.internal;
 
+import de.mrjulsen.mcdragonlib.client.gui.v2.event.GuiEvent;
+import de.mrjulsen.mcdragonlib.client.gui.v2.event.GuiEvents;
+import de.mrjulsen.mcdragonlib.client.gui.v2.render.TextureFillMode;
 import de.mrjulsen.mcdragonlib.client.gui.v2.widget.*;
 import de.mrjulsen.mcdragonlib.client.util.DLSprite;
 import de.mrjulsen.mcdragonlib.data.ETextAlignment;
@@ -30,6 +33,7 @@ import de.mrjulsen.mcdragonlib.client.gui.v2.window.DLColorPickerWindow;
 import de.mrjulsen.mcdragonlib.client.gui.v2.window.DLWindow;
 import de.mrjulsen.mcdragonlib.util.DLColor;
 import de.mrjulsen.mcdragonlib.util.TextUtils;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.item.ItemStack;
@@ -77,10 +81,20 @@ public class TestGui extends DLWindow {
         }
         addComponent(lb);
 
+        DLLabel label = new DLLabel(400, 200, 150, 100);
+        label.text.set(TextUtils.empty().append(TextUtils.text("Lorem ipsum").withStyle(ChatFormatting.BOLD)).append(TextUtils.text(" dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.")));
+        label.addBehaviour(new ResizeHandle());
+        label.addBehaviour(new MoveHandle());
+        label.addEventListener(GuiEvents.RenderPreEvent.class, (s, e) -> {
+            GuiUtils.border(e.graphics(), 0, 0, s.width(), s.height(), 1, DLColor.RED);
+        });
+        addComponent(label);
+
+
         DLColorPicker color = new DLColorPicker(400, 190, 150, 100);
         color.showAlphaSlider.set(true);
         color.sliderPosition.set(DLColorPicker.SliderPosition.LEFT);
-        addComponent(color);
+        //addComponent(color);
 
         DLButton btn = new DLButton(20, 20, 150, 20);
         btn.text.set(TextUtils.text("A Button"));
