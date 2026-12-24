@@ -54,7 +54,7 @@ public class DLLabel extends GuiComponent {
     public final Property<ETextAlignment> align = new Property<>(ETextAlignment.LEFT);
     public final Property<EVerticalAlignment> verticalAlign = new Property<>(EVerticalAlignment.TOP);
     public final BooleanProperty drawFontShadow = new BooleanProperty(true);
-    public final BooleanProperty showTruncatedTooltip = new BooleanProperty(true);
+    public final BooleanProperty showTruncatedTooltip = new BooleanProperty(false);
 
     // Data
     private TextLines lines = new TextLines(List.of(), false);
