@@ -36,9 +36,12 @@ public final class LayoutEngine {
     public static final int DEFAULT_CACHE_SIZE = 2048;
     public static final int NO_WRAP = -1;
 
-    public static final float DEFAULT_LINE_HEIGHT = 1.0F;
-    public static final float MIN_LINE_HEIGHT = 0.1F;
-    public static final float MAX_LINE_HEIGHT = 16.0F;
+    public static final float DEFAULT_LINE_SPACING = 1F;
+    public static final float MIN_LINE_SPACING = 0F;
+    public static final float MAX_LINE_SPACING = 256F;
+    public static final float DEFAULT_LINE_HEIGHT = 1F;
+    public static final float MIN_LINE_HEIGHT = 0F;
+    public static final float MAX_LINE_HEIGHT = 16F;
 
     private static final int MIN_CACHE_SIZE = 64;
     private static final float CACHE_LOAD_FACTOR = 0.75F;
@@ -64,7 +67,7 @@ public final class LayoutEngine {
     private int viewportWidth;
     private boolean showMarkup = true;
     private float lineHeight = DEFAULT_LINE_HEIGHT;
-    private float lineSpacing;
+    private float lineSpacing = DEFAULT_LINE_SPACING;
     private int indentWidth = DEFAULT_INDENT_WIDTH;
     private float widestLineSeen;
     private int cachedTextLine = -1;
