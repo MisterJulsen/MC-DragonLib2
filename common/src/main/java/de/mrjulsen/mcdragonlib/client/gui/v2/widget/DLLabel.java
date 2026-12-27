@@ -151,7 +151,7 @@ public class DLLabel extends GuiComponent {
         List<FormattedText> lines = new ArrayList<>(maxLines);
         for (int i = 0; i < maxLines; i++) {
             FormattedText line = src.get(i);
-            boolean isLastLine = lineHeight() * (i + 2) > height || (i == 0 && font.lineHeight > height);
+            boolean isLastLine = i < maxLines - 1 && (lineHeight() * (i + 2) > height || (i == 0 && font.lineHeight > height));
             boolean lastBeforeCut = i == maxLines - 1 && maxLines < src.size();
             if (lastBeforeCut || TextUtils.textWidth(font, line) > width || isLastLine) {
                 line = appendEllipsis(font, line, width);
