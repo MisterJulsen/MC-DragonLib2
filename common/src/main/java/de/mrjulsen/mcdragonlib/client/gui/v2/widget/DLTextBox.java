@@ -180,7 +180,7 @@ public class DLTextBox extends GuiComponent implements ITextActionTarget {
     public final Property<Character> passwordCharacter = new Property<>(MaskTextTransform.BULLET);
     public final Property<ITextTooltipProvider> tooltipProvider = new Property<>(ITextTooltipProvider.DEFAULT);
     public final NumberProperty<Float> lineHeight = new NumberProperty<>(LayoutEngine.DEFAULT_LINE_HEIGHT, LayoutEngine.MIN_LINE_HEIGHT, LayoutEngine.MAX_LINE_HEIGHT);
-    public final NumberProperty<Float> lineSpacing = new NumberProperty<>(0.0F, 0.0F, 256.0F);
+    public final NumberProperty<Float> lineSpacing = new NumberProperty<>(LayoutEngine.DEFAULT_LINE_SPACING, LayoutEngine.MIN_LINE_SPACING, LayoutEngine.MAX_LINE_SPACING);
     public final NumberProperty<Integer> scrollRowsPerNotch = new NumberProperty<>(3, 1, Integer.MAX_VALUE);
     public final NumberProperty<Integer> maxLength = new NumberProperty<>(Integer.MAX_VALUE, 0, Integer.MAX_VALUE);
     public final Property<TextStyle> baseStyle = new Property<>(TextStyle.DEFAULT);
@@ -203,7 +203,7 @@ public class DLTextBox extends GuiComponent implements ITextActionTarget {
 
         focusable.set(true);
         clipsChildren.set(false);
-        padding.set(new Insets(4));
+        padding.set(Insets.of(2, 4));
         cursor.set(CursorType.IBEAM);
         Tooltip.attach(this, () -> hoveredTooltip);
 
